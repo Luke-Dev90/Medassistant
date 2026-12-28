@@ -1,0 +1,12 @@
+package com.lukedev90.medassistant.service;
+
+import reactor.core.publisher.Flux;
+
+public interface AssistantService {
+    String chat(String prompt, String model);
+    Flux<String> chatStream(String prompt, String model);
+    String explainCondition(String condition, String model);
+    String analyzeSymptoms(String symptoms, String model);
+    String diagnoseWithReason(String symptoms, String model);
+    String consult(String query, String model);
+}
