@@ -1,17 +1,20 @@
 spring:
   application:
     name: medassistant
-  ai:
-    google:
-      genai:
-        api-key: ${GOOGLE_AI_API_KEY}
-        chat:
-          options:
-            model: gemini-3.1-flash-lite
   datasource:
-    url: jdbc:postgresql://localhost:5432/medassistant
-    username: postgres
-    password: postgres
+    url: jdbc:postgresql://${PG_HOST}:${PG_PORT}/medassistant
+    username: ${PG_USER_DB}
+    password: ${PG_PASS_DB}
   jpa:
     hibernate:
       ddl-auto: create-drop
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8090/realms/medassistant
+  ai:
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always

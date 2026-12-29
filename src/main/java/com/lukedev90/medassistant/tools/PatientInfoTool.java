@@ -1,0 +1,33 @@
+package com.lukedev90.medassistant.tools;
+
+import com.lukedev90.medassistant.dto.PatientInfo;
+import com.lukedev90.medassistant.service.PatientService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.model.ToolContext;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class PatientInfoTool {
+    private final PatientService patientService;
+
+    @Tool(description = "Consultar el historial clinico de un paciente por su ID. " +
+            "Usar cuando el usuario pregunte por su historial médico, alergias o condiciones")
+    public PatientInfo getPatientInfo(
+            @ToolParam(description = "ID numérico del paciente") Long patientId,
+            ToolContext context
+    ){
+        log.info("Tool invocada - getPatientInfo: patientId={}", patientId);
+
+        Long userId = (Long) context.getContext().get("userId");
+        if(!patientId.equals(userId)){
+            log.info("Acceso denegado: userId={} intento acceder a patientId={}", userId,patientId);
+            return null;
+        }
+        return patientService.getPatientInfo(userId);
+    }
+}

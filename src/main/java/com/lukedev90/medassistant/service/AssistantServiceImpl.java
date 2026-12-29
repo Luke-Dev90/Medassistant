@@ -5,6 +5,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.session.advisor.SessionMemoryAdvisor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -47,15 +48,25 @@ public class AssistantServiceImpl implements AssistantService {
     }
     
     @Override
-    public String chat(String prompt, String model) {
-        log.info("Chat request - model: {}", model);
-        return clientResolve.resolve(model).prompt(prompt).call().content();
+    public String chat(String prompt, String model,Long userId,String role) {
+        log.info("Chat request - model: {}, userId={}", model, userId);
+        return clientResolve.resolve(model)
+                .prompt(prompt)
+                .toolContext( Map.of("userId",userId, "role",role))
+                .advisors( a -> a.param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY , String.valueOf(userId)))
+                .call()
+                .content();
     }
 
     @Override
-    public Flux<String> chatStream(String prompt, String model) {
+    public Flux<String> chatStream(String prompt, String model, Long userId, String role) {
         log.info("Chat stream request - model: {}", model );
-        return clientResolve.resolve(model).prompt(prompt).stream().content();
+        return clientResolve.resolve(model)
+                .prompt(prompt)
+                .advisors( a ->
+                         a.param(SessionMemoryAdvisor.SESSION_ID_CONTEXT_KEY , String.valueOf(userId)))
+                .stream()
+                .content();
     }
 
     @Override

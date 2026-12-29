@@ -1,7 +1,9 @@
 spring:
   ai:
     ollama:
-      base-url: http://localhost:11434
+      base-url: http://${OLLAMA_HOST}:${OLLAMA_PORT}
       chat:
-        options:
-          model: llama3.2:3b
+        model: llama3.2:3b
+        temperature: 0.2
+        top-p: 0.85
+        num-predict: 2048
