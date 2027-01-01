@@ -43,22 +43,38 @@ public class ChatController {
     }
 
     @PostMapping("/explain")
-    public ResponseEntity<String> explainCondition(@Valid @RequestBody ChatRequest request){
-        return ResponseEntity.ok( assistantService.explainCondition(request.prompt(), request.model()));
+    public ResponseEntity<String> explainCondition(
+            @Valid @RequestBody ChatRequest request,
+            @AuthenticationPrincipal Jwt jwt
+            ){
+        Long userId = jwt.getClaim("userId");
+        return ResponseEntity.ok( assistantService.explainCondition(request.prompt(), request.model(),userId));
     }
 
     @PostMapping("/symptoms")
-    public ResponseEntity<String> symptomsCondition(@Valid @RequestBody ChatRequest request){
-        return ResponseEntity.ok( assistantService.analyzeSymptoms(request.prompt(), request.model()));
+    public ResponseEntity<String> symptomsCondition(
+            @Valid @RequestBody ChatRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ){
+        Long userId = jwt.getClaim("userId");
+        return ResponseEntity.ok( assistantService.analyzeSymptoms(request.prompt(), request.model(),userId));
     }
 
     @PostMapping("/diagnosis")
-    public ResponseEntity<String> diagnosisCotWithReasoning(@Valid @RequestBody ChatRequest request){
-        return ResponseEntity.ok(assistantService.diagnoseWithReason(request.prompt(),request.model()));
+    public ResponseEntity<String> diagnosisCotWithReasoning(
+            @Valid @RequestBody ChatRequest request,
+             @AuthenticationPrincipal Jwt jwt
+    ){
+        Long userId = jwt.getClaim("userId");
+        return ResponseEntity.ok(assistantService.diagnoseWithReason(request.prompt(),request.model(),userId));
     }
 
     @PostMapping("/consult")
-    public ResponseEntity<String> consult(@Valid @RequestBody ChatRequest request){
-        return ResponseEntity.ok(assistantService.consult(request.prompt(), request.model()));
+    public ResponseEntity<String> consult(
+            @Valid @RequestBody ChatRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ){
+        Long userId = jwt.getClaim("userId");
+        return ResponseEntity.ok(assistantService.consult(request.prompt(), request.model(),userId));
     }
 }

@@ -1,4 +1,7 @@
 spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.chroma.autoconfigure.ChromaVectorStoreAutoConfiguration
   application:
     name: medassistant
   datasource:
@@ -18,3 +21,6 @@ spring:
       repository:
         jdbc:
           initialize-schema: always
+    vectorstore:
+      chroma:
+        url: http://${CHROMA_HOST}:${CHROMA_PORT}

@@ -30,7 +30,7 @@ services:
     command: start-dev
     environment:
       KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://${KC_URL_DB}:${KC_PORT_DB}/keycloak # postgres-keycloak 5432
+      KC_DB_URL: jdbc:postgresql://${KC_URL_DB}:${KC_PORT_DB}/keycloak
       KC_DB_USERNAME: ${KC_USER_DB}
       KC_DB_PASSWORD: ${KC_PASS_DB}
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
@@ -39,7 +39,16 @@ services:
       - "8090:8080"
     depends_on:
       - postgres-keycloak
-
+  chroma:
+    image: chromadb/chroma
+    container_name: medassistant-chroma
+    ports:
+      - "8000:8000"
+    environment:
+      - IS_PERSISTENT=TRUE
+    volumes:
+      - chroma-data:/chroma/chroma
 volumes:
   medassistant-data:
   keycloak-data:
+  chroma-data:
